@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapper namespace="App\Weather" interface="App\Weather\Observations"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../vendor/vinogradsoft/archetype/resources/xsd/mapper-v1.xsd">
+  <resultMap id="StationMap" type="App\Weather\Station" update="changeTemperature">
+    <id property="code" column="station_key"/>
+    <result property="temperature" column="degrees_c" cast="int"/>
+  </resultMap>
+
+  <select id="readStation" resultMap="StationMap">
+    SELECT station_key, degrees_c FROM weather_stations WHERE station_key = #{code}
+  </select>
+
+  <update id="changeTemperature">
+    UPDATE weather_stations SET degrees_c = #{station.temperature}
+    WHERE station_key = #{station.code}
+  </update>
+</mapper>

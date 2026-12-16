@@ -1,0 +1,28 @@
+{
+  "name": "vinogradsoft/archetype-examples",
+  "description": "A weather station demo using Archetype, PHP and SQLite",
+  "type": "project",
+  "license": "BSD-3-Clause",
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/vinogradsoft/archetype"
+    }
+  ],
+  "require": {
+    "php": ">=8.4",
+    "ext-pdo_sqlite": "*",
+    "vinogradsoft/archetype": "dev-main"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": ["src/", "var/generated/App/"]
+    }
+  },
+  "scripts": {
+    "demo": [
+      "@php vendor/bin/archetype codegen --in mappers --out var/generated --quiet",
+      "@php run.php"
+    ]
+  }
+}

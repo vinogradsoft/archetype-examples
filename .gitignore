@@ -1,0 +1,7 @@
+/vendor/
+/var/
+/auth.json
+/.env*
+/.idea/
+/.vscode/
+.DS_Store
