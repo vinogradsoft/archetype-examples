@@ -6,7 +6,7 @@ This is the runnable example from the [Archetype](https://github.com/vinogradsof
 
 ## Run it
 
-You'll need PHP 8.4+ with DOM, cURL and PDO SQLite, and Composer 2.2+.
+You'll need PHP 8.4+ with DOM, cURL, Tokenizer and PDO SQLite, and Composer 2.2+.
 
 ```sh
 git clone https://github.com/vinogradsoft/archetype-examples.git
@@ -24,9 +24,11 @@ The first number is the original reading. The second comes from a fresh database
 
 ## Try it without `flush()`
 
-Open [run.php](run.php) and comment out just the `$work->flush();` line. Leave `clearManagedState()` in place so the second read goes back to SQLite. Run `composer demo` again.
+Open [run.php](run.php) and comment out just the `$work->flush();` line. Keep `$work->clearManagedState();` and run `composer demo` again.
 
 This time you get `12` twice. The assignment changed the PHP object, but the database still holds the original reading. Restore `flush()` to save the edit.
+
+Why clear the managed state? Both reads execute SQL. If the station is still in the Identity Map, the mapper returns the same PHP object with its local edits. Clearing the map lets you see the value stored in SQLite.
 
 ## Follow the SQL
 

@@ -806,12 +806,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/vinogradsoft/archetype.git",
-                "reference": "612ef70ea84bca097f6e5d24c589b868f0ecd704"
+                "reference": "4a114101c3f7a90ca3765ee9e7ff04ee7bf4e092"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vinogradsoft/archetype/zipball/612ef70ea84bca097f6e5d24c589b868f0ecd704",
-                "reference": "612ef70ea84bca097f6e5d24c589b868f0ecd704",
+                "url": "https://api.github.com/repos/vinogradsoft/archetype/zipball/4a114101c3f7a90ca3765ee9e7ff04ee7bf4e092",
+                "reference": "4a114101c3f7a90ca3765ee9e7ff04ee7bf4e092",
                 "shasum": ""
             },
             "require": {
@@ -819,11 +819,13 @@
                 "ext-curl": "*",
                 "ext-dom": "*",
                 "ext-pdo": "*",
+                "ext-tokenizer": "*",
                 "php": ">=8.4",
                 "psr/event-dispatcher": "^1.0",
                 "symfony/console": "^6.4 || ^7.0"
             },
             "require-dev": {
+                "nikic/php-parser": "^5.1",
                 "php-parallel-lint/php-parallel-lint": "^1.4",
                 "phpstan/phpstan": "^2.2",
                 "phpunit/phpunit": "^9.6.36"
@@ -860,6 +862,9 @@
                 "test": [
                     "phpunit"
                 ],
+                "test-architecture": [
+                    "phpunit --group architecture"
+                ],
                 "test-security": [
                     "phpunit --group security"
                 ],
@@ -890,7 +895,7 @@
                 "source": "https://github.com/vinogradsoft/archetype/tree/main",
                 "issues": "https://github.com/vinogradsoft/archetype/issues"
             },
-            "time": "2026-12-16T22:39:46+00:00"
+            "time": "2026-12-19T14:59:49+00:00"
         }
     ],
     "packages-dev": [],
