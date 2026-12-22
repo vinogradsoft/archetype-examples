@@ -806,12 +806,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/vinogradsoft/archetype.git",
-                "reference": "4a114101c3f7a90ca3765ee9e7ff04ee7bf4e092"
+                "reference": "a8bfed7a88d9dd9a92d65126a14dbe8801444be5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vinogradsoft/archetype/zipball/4a114101c3f7a90ca3765ee9e7ff04ee7bf4e092",
-                "reference": "4a114101c3f7a90ca3765ee9e7ff04ee7bf4e092",
+                "url": "https://api.github.com/repos/vinogradsoft/archetype/zipball/a8bfed7a88d9dd9a92d65126a14dbe8801444be5",
+                "reference": "a8bfed7a88d9dd9a92d65126a14dbe8801444be5",
                 "shasum": ""
             },
             "require": {
@@ -825,10 +825,13 @@
                 "symfony/console": "^6.4 || ^7.0"
             },
             "require-dev": {
+                "infection/infection": "^0.35.16",
                 "nikic/php-parser": "^5.1",
                 "php-parallel-lint/php-parallel-lint": "^1.4",
                 "phpstan/phpstan": "^2.2",
-                "phpunit/phpunit": "^9.6.36"
+                "phpstan/phpstan-strict-rules": "^2.1",
+                "phpunit/phpunit": "^9.6.36",
+                "spaze/phpstan-disallowed-calls": "^4.15"
             },
             "suggest": {
                 "ext-zend-opcache": "Cache generated PHP bytecode in production"
@@ -853,11 +856,23 @@
                 }
             },
             "scripts": {
+                "dev-notice": [
+                    "@php -r \"fwrite(STDERR, 'WARNING: Archetype is under development. APIs and generated code may change. Use disposable data for evaluation.' . PHP_EOL);\""
+                ],
+                "post-install-cmd": [
+                    "@dev-notice"
+                ],
+                "post-update-cmd": [
+                    "@dev-notice"
+                ],
                 "lint": [
                     "parallel-lint src tests bin"
                 ],
                 "analyse": [
                     "phpstan analyse -c phpstan.neon.dist --memory-limit=1G"
+                ],
+                "analyse-strict": [
+                    "phpstan analyse -c phpstan-strict.neon.dist --memory-limit=1G"
                 ],
                 "test": [
                     "phpunit"
@@ -867,6 +882,14 @@
                 ],
                 "test-security": [
                     "phpunit --group security"
+                ],
+                "mutations": [
+                    "Composer\\Config::disableProcessTimeout",
+                    "infection --no-interaction"
+                ],
+                "test-mutations": [
+                    "Composer\\Config::disableProcessTimeout",
+                    "@php tests/Mutation/run.php"
                 ],
                 "test-e2e": [
                     "phpunit tests/E2E"
@@ -883,7 +906,7 @@
                     "name": "vinograd"
                 }
             ],
-            "description": "Data Mapper for PHP with explicit SQL and code generation from XML or PHP attributes",
+            "description": "Experimental PHP Data Mapper in active development. Generates PHP from SQL in XML or PHP attributes.",
             "keywords": [
                 "code-generation",
                 "data-mapper",
@@ -892,10 +915,10 @@
                 "sql"
             ],
             "support": {
-                "source": "https://github.com/vinogradsoft/archetype/tree/main",
+                "source": "https://github.com/vinogradsoft/archetype/tree/develop",
                 "issues": "https://github.com/vinogradsoft/archetype/issues"
             },
-            "time": "2026-12-19T14:59:49+00:00"
+            "time": "2026-12-22T13:11:54+00:00"
         }
     ],
     "packages-dev": [],

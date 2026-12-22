@@ -22,6 +22,8 @@ The first number is the original reading. The second comes from a fresh database
 15
 ```
 
+In [run.php](run.php), `WeatherRegistry::create()` and `MapperRegistry` share one `SessionContext`. The first read records the station's original values in that context. When you call `flush()`, the unit of work compares the edited station with that snapshot and saves the change.
+
 ## Try it without `flush()`
 
 Open [run.php](run.php) and comment out just the `$work->flush();` line. Keep `$work->clearManagedState();` and run `composer demo` again.

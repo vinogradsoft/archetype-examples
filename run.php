@@ -7,6 +7,7 @@ use Archetype\Database\AbstractPdoDatabaseAccess;
 use Archetype\Database\ClientRegistry;
 use Archetype\Database\PdoClient;
 use Archetype\Mapper\MapperRegistry;
+use Archetype\Mapper\SessionContext;
 use Archetype\Mapper\UnitOfWork;
 
 require __DIR__ . '/vendor/autoload.php';
@@ -22,8 +23,9 @@ $db->update("INSERT INTO weather_stations VALUES ('MSK-01', 12)");
 
 $clients = new ClientRegistry();
 $clients->register('default', static fn() => $db);
-$mappers = new MapperRegistry([Station::class => WeatherRegistry::create($clients)]);
-$weather = $mappers->getMapper(Station::class);
+$context = new SessionContext();
+$weather = WeatherRegistry::create($clients, $context);
+$mappers = new MapperRegistry([Station::class => $weather], $context);
 $work = new UnitOfWork($mappers, $db->getTransactionManager());
 
 $station = $weather->readStation('MSK-01');
